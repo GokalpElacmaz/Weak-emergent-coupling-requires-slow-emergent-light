@@ -1,0 +1,468 @@
+\documentclass[aps,prb,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,bm,booktabs,graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Kring}{\mathcal K}
+
+\begin{document}
+
+\title{Weak emergent coupling requires slow emergent light:\\ a bound for lattice gauge theories and the fine-structure constant of quantum spin ice}
+
+\author{Working Draft (prepared with Claude Opus 5.5 and Gemini 4 Neon)}
+\affiliation{Open Repository Release}
+
+\date{\today}
+
+\begin{abstract}
+How weakly coupled can the emergent electrodynamics of a lattice model be? We argue that whenever bounded ring-exchange terms on a cubic or pyrochlore lattice produce a deconfined compact U(1) gauge theory, the speed of light $c$ and the fine-structure constant $\alpha$ obey $c/\alpha\le4\pi\Kring a/\hbar$, where $\Kring$ is the ring-exchange energy per plaquette and $a$ the cubic lattice constant. The argument inserts a background magnetic flux, whose stiffness is at most the ring-exchange energy on the lattice, a statement we prove, and at least $\hbar c/4\pi\alpha$ in the long-distance Maxwell theory. The constant $4\pi$ is reached by the Gaussian lattice photon and approached by compact U(1) gauge theory at weak coupling. For quantum spin ice we bound the ring energy by arguments that can be checked by hand, first by counting resonating hexagons and then by a Perron--Frobenius argument on a fifteen-orbit table, which gives $\Kring\le0.355\,g$ and $c\le4.46\,\alpha\,ag/\hbar$ for ring exchange $g$. The published Maxwell parameters, which give $\alpha\approx0.078$, predict a magnetic stiffness $1.46$ times larger than any state of the lattice model allows. Green's-function Monte Carlo on clusters of up to 2000 sites, validated against exact diagonalization, shows which parameter is off. The speed of light, $c=0.48(3)\,ag/\hbar$, agrees with the published value, but the squared charge is $e^2=0.14(1)\,ag$, about three and a half times the published value, so that $\alpha=0.27(3)$. An exact lattice ceiling $|Q\bm\phi|^2\le4$ on the dimensionless electric-flux density shows from the published figures that the flux variable in the earlier exact-diagonalization analysis was twice as large as defined, which reduces the fitted $e^2$ and $\alpha$ by four.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Quantum spin ice is the cleanest example of a lattice magnet whose low-energy theory is quantum electrodynamics~\cite{HFB,MoessnerSondhi,GingrasMcClarty}. Spins on the pyrochlore lattice obey an ice rule that acts as a Gauss law. A ring exchange around hexagonal plaquettes makes the emergent magnetic field fluctuate, so the spectrum contains a gapless photon together with gapped electric charges (spinons) and gapped magnetic monopoles. Quantum Monte Carlo simulations of microscopic models established this deconfined phase~\cite{BanerjeeIsakov,Shannon,Huang}. How strongly do the emergent charges couple to the emergent light? Pace, Morampudi, Moessner and Laumann answered this question by exact diagonalization and found a fine-structure constant $\alpha\approx0.08$, roughly ten times the value in our Universe~\cite{Pace}. A number of this kind sets the strength of the spinon--photon interaction, and with it the reading of neutron-scattering spectra of candidate materials.
+
+We find that the published charge and speed of light of this model cannot both hold. The reason is an inequality that holds whenever bounded ring-exchange terms produce a deconfined compact U(1) gauge theory at low energies,
+\begin{equation}
+\frac{c}{\alpha}\le\frac{4\pi\Kring a}{\hbar},
+\label{eq:headline}
+\end{equation}
+where $c$ is the speed of the emergent light, $\alpha=e^2/\hbar c$ is defined through the Coulomb energy $e^2/r$ of two unit charges, $\Kring$ is the ring-exchange energy per elementary plaquette and $a$ is the edge of the cubic unit cell. Weak coupling at a fixed microscopic energy scale therefore needs slow light. For quantum spin ice with ring exchange $g$, we prove, with a certificate small enough to check by hand, that $\Kring\le0.355\,g$. With the published charge $e^2=0.040\,ag$ the bound then requires $c\le0.422\,ag/\hbar$, whereas exact diagonalization and quantum Monte Carlo give $c=0.51$ and $0.6$ in these units (a semiclassical estimate gives $0.41$)~\cite{Pace,Shannon,KDC}. Green's-function Monte Carlo on clusters up to twenty times larger than those used before then shows which number moves. The speed of light agrees with the published values, but $e^2$ is three and a half times larger (the charge itself is larger by a factor 1.9), and the fine-structure constant of quantum spin ice is $\alpha=0.27(3)$.
+
+A natural objection is that Eq.~\eqref{eq:headline} restates a known inequality. A variational state shows that a stiffness cannot exceed the kinetic energy producing it, the content of the familiar bounds on the Drude weight and the helicity modulus~\cite{Kohn,ShastrySutherland,SWZ,FBJ}. In the Euclidean compact U(1) lattice gauge theory, where the speed of light is one, the same argument bounds the inverse renormalized coupling by the plaquette expectation value~\cite{VdF}, and in the Gaussian theory the identity $c/\alpha=4\pi Ka/\hbar$ follows from known expressions for $c$ and $e$~\cite{BSS,Pace}. The first step of our argument is indeed of this kind, and three further steps are what this paper adds. In the Hamiltonian theory the speed of light is a free parameter, and the magnetic stiffness equals $\hbar c/4\pi\alpha$, so a bound on that stiffness constrains the ratio of two quantities that are usually computed separately. The constant $4\pi$ is attained, which makes the statement sharp. And the ring energy of quantum spin ice can be bounded by arguments short enough to check by hand, with a result strong enough to test published values.
+
+We first recall the one-dimensional version of the argument (Sec.~\ref{sec:chain}). We then ask what limits the speed of emergent light (Sec.~\ref{sec:bound}), whether the bound is sharp (Sec.~\ref{sec:sharp}), how large the ring energy of quantum spin ice can be (Sec.~\ref{sec:ring}), whether the published fine-structure constant is consistent with it (Sec.~\ref{sec:published}), what the charge and speed of light of spin ice actually are (Sec.~\ref{sec:qmc}) and what the bound means outside spin ice (Sec.~\ref{sec:beyond}). The limits of the results are collected in Sec.~\ref{sec:limits}, before the conclusions of Sec.~\ref{sec:conclusions}. The new results are these.
+\begin{enumerate}
+\item The Hamiltonian form~\eqref{eq:headline} of the stiffness bound, which constrains $c/\alpha$, with the exact geometric constant for the cubic and pyrochlore lattices (Sec.~\ref{sec:bound}).
+\item Two models that reach the constant $4\pi$, the Gaussian lattice photon exactly and weakly coupled compact U(1) theory at first order (Sec.~\ref{sec:sharp}).
+\item Two bounds on the ring energy of quantum spin ice, $\Kring\le5g/12$ by counting and $\Kring\le0.355\,g$ by a Perron--Frobenius argument, both checkable by hand (Sec.~\ref{sec:ring}).
+\item A finite-size inequality for the energy of a magnetic twist, which the published Maxwell parameters exceed by a factor $1.46$ (Sec.~\ref{sec:published}).
+\item A Monte Carlo determination of the charge, the speed of light and the fine-structure constant of quantum spin ice by two independent routes, together with an exact flux-ceiling proof ($|Q\bm\phi|^2\le4$) that identifies a factor-of-two flux-normalization shift directly in the published figures of Ref.~\cite{Pace} (Sec.~\ref{sec:qmc}).
+\end{enumerate}
+Lieb--Robinson bounds give a different upper bound on the emergent speed of light, by the signal velocity of the microscopic model~\cite{Hamma}, and that bound does not involve the coupling.
+
+\textit{Conventions and labels.} We use Gaussian units, in which two unit charges at distance $r$ have Coulomb energy $e^2/r$. Following Ref.~\cite{Pace}, we measure lengths in units of the cubic lattice constant $a$ and energies in units of the ring exchange $g$. Each result carries one of four labels. \emph{Proved} means a derivation valid for all parameters, with every algebraic step checked symbolically. \emph{Certified} means exact arithmetic on a finite table small enough to check by hand, after a reduction that we also checked by enumeration. \emph{Argued} means an effective-field-theory argument under stated hypotheses. \emph{Numerical} marks the Monte Carlo results of Sec.~\ref{sec:qmc}, which carry statistical errors in parentheses, and no analytic statement depends on them. The scripts behind every label are listed in Appendix~\ref{app:code}.
+
+\section{What limits the speed of a Luttinger liquid?}\label{sec:chain}
+
+The one-dimensional version of the argument is old, but it shows the three steps that the three-dimensional one will follow. This section contains no new results apart from an exact ratio at the Heisenberg point.
+
+Consider a ring of $M$ sites with a conserved U(1) charge and hopping terms that move one unit of charge across a bond. Multiplying every hopping term by $e^{i\varphi/M}$ inserts a total phase $\varphi$ around the ring, as if an Aharonov--Bohm flux threaded it. If we simply keep the untwisted ground state as a trial state, we obtain
+\begin{equation}
+E_0(\varphi)-E_0\le M\Kring\Big(1-\cos\frac{\varphi}{M}\Big)\le\frac{\Kring\varphi^2}{2M},
+\label{eq:chaintwist}
+\end{equation}
+where $\Kring$ is the kinetic energy per bond, minus the expectation value of the hopping term. No term linear in $\varphi$ appears, because a real ground state has no current. Suppose now that the low-energy theory is a Luttinger liquid with velocity $v$ and Luttinger parameter $K$. To leading order in $1/M$ the left side then equals $vK\varphi^2/2\pi M$, which gives
+\begin{equation}
+vK\le\pi\Kring .
+\label{eq:chainbound}
+\end{equation}
+In other words, the Drude weight $vK/\pi$ cannot exceed the kinetic energy~\cite{Kohn,ShastrySutherland,SWZ}. Read as a statement about speeds, the inequality says that a stiff boson must be slow when the microscopic kinetic energy is fixed.
+
+How sharp is this bound? The XXZ chain $H=\sum_i(S^x_iS^x_{i+1}+S^y_iS^y_{i+1}+\Delta S^z_iS^z_{i+1})$ answers the question exactly. With $\Delta=\cos\gamma$, the velocity and Luttinger parameter are $v=\pi\sin\gamma/2\gamma$ and $K=\pi/2(\pi-\gamma)$~\cite{LutherPeschel,Haldane}. At the free-fermion point $\Delta=0$ one finds $\Kring=1/\pi$ and $vK=1$, so Eq.~\eqref{eq:chainbound} becomes an equality. Equality returns as $\Delta\to-1$, where the ground state becomes, after a rotation of every other spin, a symmetric Dicke state with $\Kring\to1/4$ and $vK\to\pi/4$. At the Heisenberg point, however, the Hulthén energy $1/4-\ln2$ per bond~\cite{Hulthen} and SU(2) symmetry give $\Kring=\frac23(\ln2-\frac14)$, and so
+\begin{equation}
+\frac{vK}{\pi\Kring}=\frac{3}{8(\ln2-\frac14)}=0.846
+\label{eq:xxx}
+\end{equation}
+(proved, given the Bethe-ansatz values of $v$ and $K$). This pattern has a simple reason. The bound is saturated when the low-energy boson has all of the spectral weight of the current, as for free fermions, and interactions that push part of that weight to higher energies make it loose.
+
+So in one dimension a phase twist, a variational state and the Luttinger-liquid form of the twist energy give a sharp inequality between a speed, a stiffness and a microscopic energy.
+
+\section{What limits the speed of emergent light?}\label{sec:bound}
+
+As before, the argument has a lattice step and an infrared step. What changes is that the twist becomes a background magnetic flux and the stiffness becomes the magnetic one.
+
+\subsection{Lattice gauge theories with ring exchange}
+
+We have in mind models with an electric field $E_l$ on the links $l$ of a lattice, whose eigenvalues differ by integers, a Gauss law at each site, and ring operators $W_p$ that raise the electric field by one unit around a plaquette $p$. For a rotor model $W_p=e^{i(\nabla\times A)_p}$ is unitary. For quantum links and spin ice $W_p$ is the corresponding bounded operator, $\|W_p\|\le1$, which annihilates states in which the shift would leave the allowed range. Such models have Hamiltonians of the form
+\begin{equation}
+H=H_E[\{E_l\}]-\sum_pg_p\big(W_p+W_p^\dagger\big),
+\label{eq:Hlgt}
+\end{equation}
+where $H_E$ is any function of the electric fields and every $g_p$ is positive. This class contains the Kogut--Susskind Hamiltonian~\cite{KogutSusskind} and truncated versions of it, quantum link models~\cite{ChandrasekharanWiese} and quantum spin ice~\cite{HFB}. For spin ice the links are those of the diamond lattice, with the electric field given by the spin component $E_l=S^z_l=\pm\frac12$ on the pyrochlore site at the centre of each link. The half-integer offset is a uniform background that drops out of every flux difference used below. There the ice rule is the Gauss law and the plaquettes are hexagons. We call $\Kring_p=g_p\langle W_p+W_p^\dagger\rangle$, evaluated in the ground state, the ring energy of the plaquette.
+
+\subsection{The lattice step}
+
+To insert a uniform background magnetic flux through a cross-section of area $A$ normal to a unit vector $\hat n$, with $\Phi$ the dimensionless Aharonov--Bohm phase that a unit charge acquires around that cross-section, we multiply each ring operator by the Aharonov--Bohm phase that a unit charge acquires around the plaquette,
+\begin{equation}
+W_p\to e^{i\varphi_p}W_p,\qquad \varphi_p=\frac{\Phi\,\bm S_p\cdot\hat n}{A},
+\label{eq:twist}
+\end{equation}
+where $\bm S_p$ is the vector area of the loop that a unit charge encircles. A gauge transformation cannot remove this phase pattern, because the pattern has total flux $\Phi$ through a closed cross-section of the periodic sample. In the electric-field basis $-H$ has nonnegative off-diagonal elements, since every $g_p$ is positive and $H_E$ is diagonal. By the Perron--Frobenius theorem the ground state can therefore be chosen with nonnegative amplitudes, so that $\langle W_p-W_p^\dagger\rangle=0$ and $\Kring_p\ge0$. With that state as a trial state,
+\begin{equation}
+E_0(\Phi)-E_0\le\sum_p\Kring_p\big(1-\cos\varphi_p\big)\le\frac{\Phi^2}{2A^2}\sum_p\Kring_p(\bm S_p\cdot\hat n)^2
+\label{eq:lattice}
+\end{equation}
+(proved). When the lattice symmetry relates all plaquettes to one another and the ground state is symmetric, they share a single ring energy $\Kring$ and the sum becomes $\Kring V\,\hat n\cdot T\hat n$ with the geometric tensor $T=V^{-1}\sum_p\bm S_p\bm S_p^T$. We define the magnetic flux stiffness $\rho_m$ by $E_0(\Phi)-E_0=\rho_m\Phi^2V/2A^2$ at small flux and large volume. The lattice inequality then reads
+\begin{equation}
+\rho_m\le\Kring\,\hat n\cdot T\hat n .
+\label{eq:rhom}
+\end{equation}
+
+For the simple cubic lattice $T=a\,\mathbb 1$, since each cube has three plaquettes of area $a^2$, one along each axis. In quantum spin ice the loop of a unit charge is the puckered hexagon of the diamond lattice through the centres of six tetrahedra. This hexagon has a vector area of length $\sqrt3a^2/4$ along a $\langle111\rangle$ direction. There are sixteen hexagons per cubic cell, pointing along the four $\langle111\rangle$ directions in equal numbers. Because the four unit vectors $\hat m$ along these directions satisfy $\sum\hat m\hat m^T=\frac43\mathbb 1$, the tensor is again $T=a\,\mathbb 1$ (proved, Appendix~\ref{app:geometry}). For both lattices, therefore, $\rho_m\le\Kring a$ whatever the direction of the flux.
+
+\subsection{The infrared step}
+
+In vacuum a uniform magnetic field $B$ has energy $B^2/8\pi$ per unit volume, and a field that gives a unit charge the phase $\Phi$ through area $A$ has $B=\hbar c\Phi/eA$. The flux stiffness is then $\rho_m=\hbar^2c^2/4\pi e^2=\hbar c/4\pi\alpha$, and Eq.~\eqref{eq:rhom} becomes the bound~\eqref{eq:headline}.
+
+But the emergent photon lives in a medium, whose dielectric and magnetic constants might seem to spoil this identification. To see that they do not, we state three hypotheses.
+\begin{description}
+\item[(H1)] The Gauss law is exact on the lattice, with integer electric flux, and the twist~\eqref{eq:twist} acts in the long-distance theory as a uniform background field.
+\item[(H2)] The phase is deconfined, with gapped electric charges and gapped magnetic monopoles.
+\item[(H3)] The long-distance theory is local and gauge invariant, with the point symmetry of the cubic lattice and time-reversal symmetry.
+\end{description}
+Under (H2) and (H3) the leading long-distance Hamiltonian is that of a linear medium, $(D\cdot\epsilon^{-1}D+B\cdot\mu^{-1}B)/8\pi$. Cubic symmetry makes $\epsilon$ and $\mu$ multiples of the identity, because a symmetric tensor that commutes with the 48 elements of the cubic point group must be proportional to $\mathbb 1$. The physical speed of light is $c_0/\sqrt{\epsilon\mu}$ and the physical charge is $e_0^2/\epsilon$, with $c_0$ and $e_0$ the parameters before the medium is included. These factors cancel in $\rho_m=\hbar c/4\pi\alpha$ (argued, Appendix~\ref{app:ir}). For $|\Phi|<\pi$ the dynamical flux sector with zero winding has the lowest energy, so the background flux is not screened. Nonlinear terms in the field are smaller by a factor $(\Phi a^2/A)^2$. One more term deserves comment, the $\theta$ term $\propto\theta\,E\cdot B$. Time reversal and the improper elements of the cubic group each send $\theta\to-\theta$, so (H3) allows only $\theta=0$ or $\pi$, and the minimal spin-ice model has $\theta=0$~\cite{Naik}. With $\theta\neq0$, a background $B$ induces an electric field in the zero-flux sector, which adds a nonnegative electric contribution to the twist energy. In general, therefore,
+\begin{equation}
+\frac{\hbar c}{4\pi\alpha}\le\rho_m\le\Kring a ,
+\label{eq:chain}
+\end{equation}
+with equality on the left when $\theta=0$.
+
+It helps to picture what this inequality says. A propagating photon trades electric for magnetic energy, with a speed roughly equal to the geometric mean of an electric and a magnetic stiffness (in fact $c^2=4\pi e^2\rho_m/\hbar^2$). The ring term sets only the magnetic stiffness. At fixed ring energy, a weaker charge can therefore only mean a slower wave.
+
+One point deserves emphasis. The lattice step holds for every state of the model, whereas the infrared step identifies $\rho_m$ with $\hbar c/4\pi\alpha$. That identification is the same one that defines $\alpha$ when it is extracted from Maxwell fits, as we will use in Sec.~\ref{sec:published}. Thus we have shown that the ring energy of a lattice U(1) gauge theory caps the magnetic stiffness (proved), and that under (H1)--(H3) this cap is a bound on $c/\alpha$ (argued).
+
+\section{Is the bound sharp?}\label{sec:sharp}
+
+A bound whose constant can never be reached would say less than it seems to. We now show that $4\pi$ is reached in a limit of the class~\eqref{eq:Hlgt} and approached within it.
+
+The first example is the Gaussian lattice photon on the cubic lattice, the weak-coupling limit of the class~\eqref{eq:Hlgt} with an unbounded plaquette term, $H=\frac U2\sum_lE_l^2+\frac{K}2\sum_p(\nabla\times A)_p^2$, with a noncompact vector potential. To see why the twist energy is exact here, note that for a uniform background the phases $\varphi_p$ are orthogonal to the curl of every periodic vector potential, since $\sum_p(\bm S_p\cdot\hat n)(\nabla\times A)_p$ telescopes to zero on the torus. Relaxing the field cannot lower the twist energy, which is therefore exactly $\frac K2\sum_p\varphi_p^2$. This gives $\rho_m=Ka$, with ring energy $\Kring=K$ in the sense of the curvature $\langle\partial^2H/\partial\varphi_p^2\rangle$. Independently, the photon dispersion $\omega^2=UK\sum_i4\sin^2(k_ia/2)/\hbar^2$ gives $c=a\sqrt{UK}/\hbar$, and the lattice Coulomb energy of two unit charges, $U/4\pi r$ at large distance, gives $e^2=Ua/4\pi$. Together these values give $c/\alpha=\hbar c^2/e^2=4\pi Ka/\hbar$, which is the bound~\eqref{eq:headline} with equality (proved). The same orthogonality holds on the diamond lattice, so the Gaussian photon of spin ice saturates the bound as well.
+
+The second example is compact U(1) lattice gauge theory, $H=\frac U2\sum_lE_l^2-K\sum_p\cos(\nabla\times A)_p$, at weak coupling, where it is known to be deconfined~\cite{Guth,FrohlichSpencer}. One might expect the cosine to make the bound strict at once. Remarkably, to first order in the anharmonic part of the cosine it does not. Because the linear coupling $\sum_p\varphi_p(\nabla\times A)_p$ vanishes as an operator, the twisted and untwisted Gaussian ground states coincide. In that common state the plaquette field is Gaussian with some variance $\sigma^2$. Averaging the cosine over this distribution gives
+\begin{equation}
+E_0(\Phi)-E_0=Ke^{-\sigma^2/2}\sum_p(1-\cos\varphi_p),\qquad \Kring=Ke^{-\sigma^2/2}
+\label{eq:compact}
+\end{equation}
+(proved to this order). At this order, then, the variational inequality~\eqref{eq:lattice} is an equality for every flux. Since $\sigma^2$ is proportional to $\alpha$, the ratio of the two sides of Eq.~\eqref{eq:headline} tends to one as $\alpha\to0$. Monopoles add corrections of order $e^{-{\rm const}/\alpha}$.
+
+Within the class~\eqref{eq:Hlgt}, then, $4\pi$ is approached as $\alpha\to0$ and cannot be improved, just as $\pi$ is the best possible constant in one dimension.
+
+\section{How large is the ring energy of quantum spin ice?}\label{sec:ring}
+
+For quantum spin ice the bound needs one microscopic number, the ring energy per hexagon. The model is
+\begin{equation}
+H=J_{zz}\sum_{\langle ij\rangle}S^z_iS^z_j-g\sum_h\big(W_h+W_h^\dagger\big),
+\label{eq:qsi}
+\end{equation}
+restricted to the ice manifold, in which every tetrahedron has two spins pointing in and two pointing out~\cite{HFB}, so that the $J_{zz}$ term is a constant. A ring operator $W_h$ reverses the six spins of a hexagon when they alternate around it and annihilates the state otherwise. We call such a hexagon \emph{flippable}. Diagonal terms such as the Rokhsar--Kivelson potential~\cite{RK} can be added without changing anything below. Monte Carlo gives $\Kring=0.189\,g$ (Sec.~\ref{sec:qmc}), but we want a bound that needs no computation of this kind.
+
+\subsection{Counting resonating hexagons}
+
+\begin{figure}[t]
+\includegraphics[width=0.85\columnwidth]{fig_schematic.pdf}
+\caption{The local state of Sec.~\ref{sec:ring}. The up-tetrahedron $t$ (thick, sites $0$--$3$) and its four down-neighbours $d_0,\dots,d_3$ (thin). Filled and open circles are spins $\sigma=+1$ and $-1$, here $\sigma=(-,-,+,+)$ on $t$. Squares mark the minority site of each neighbour, the site whose spin is parallel to the shared site. The dashed ring is the hexagon $H_{023}$, which passes through $(d_0,3)$, $0$, $2$, $(d_2,3)$ and two far sites (gray) outside $t$ and its neighbours. It is alive because neither $d_0$ nor $d_2$ has its minority on sublattice $3$. In this local state five hexagons through $t$ are alive, the largest number possible.}
+\label{fig:schematic}
+\end{figure}
+
+
+On a single hexagon, $W_h+W_h^\dagger$ acts as $\sigma^x$ within the two-dimensional space of alternating patterns. It is therefore bounded by $P_h$, the projector onto states in which the hexagon is flippable, and the ring energy is at most $g$ times the largest fraction of flippable hexagons in any ice configuration.
+
+To bound that fraction, let us look at one up-tetrahedron $t$, which lies on twelve hexagons, two through each edge. A hexagon can alternate only if it passes through $t$ along an edge whose two spins are opposite. In an ice configuration four of the six edges are of this kind, leaving eight candidates and the crude bound $\Kring\le2g/3$. The neighbours of $t$, however, remove more. Among the three other sites of each down-tetrahedron that shares a site with $t$, exactly one has a spin parallel to the shared site, and we call it the \emph{minority site} of that neighbour (Fig.~\ref{fig:schematic}). No hexagon through a minority site can alternate, so each neighbour removes one or two of the eight candidates. The key point is that the four neighbours cannot remove the same candidates. A case analysis, short enough to be checked by hand in a table of four rows (Appendix~\ref{app:five}), shows that they always remove at least three, so at most five of the twelve hexagons through a tetrahedron are flippable (proved).
+
+With each hexagon visiting six tetrahedra, and half as many tetrahedra as hexagons, the flippable fraction is at most $5/12$. Hence
+\begin{equation}
+\Kring\le\frac{5}{12}\,g ,\qquad \frac{c}{\alpha}\le\frac{5\pi}3\frac{ag}{\hbar}=5.24\,\frac{ag}{\hbar}.
+\label{eq:five}
+\end{equation}
+
+\subsection{Resonance is frustrated}
+
+This counting treats five flippable hexagons as if they could all resonate at once. They cannot. Flipping one hexagon reverses two spins of $t$ and two spins of the neighbours, and so changes which of the other hexagons are flippable. To see how much this frustration lowers the bound, we bound the largest eigenvalue of the ring operators rather than the number of flippable hexagons.
+
+Three standard tools do the work. Let us take them one at a time. Anderson's argument~\cite{Anderson} splits the ring Hamiltonian into pieces $X_t=\sum_{h\ni t}(W_h+W_h^\dagger)$, one per tetrahedron, with each hexagon shared equally among the six tetrahedra it visits. This gives
+\begin{equation}
+\frac{1}{N_h}\Big\langle\sum_h(W_h+W_h^\dagger)\Big\rangle\le\frac{\lambda_t}{12}
+\label{eq:anderson}
+\end{equation}
+for every state, where $\lambda_t$ is the largest eigenvalue of $X_t$ and $N_h$ is the number of hexagons. Next, $X_t$ is a nonnegative symmetric matrix in the ice basis, so the Collatz--Wielandt inequality~\cite{Collatz,Wielandt} bounds $\lambda_t$ by $\max_\sigma(X_tx)_\sigma/x_\sigma$ for any positive vector $x$. Finally, the frustration of resonance enters through the choice of $x$.
+
+We let $x$ depend only on the \emph{local state} of a configuration, made of the four spins of $t$ and the minority sites of the four neighbours of $t$. There are $6\times3^4=486$ local states. A hexagon through $t$ is \emph{alive} in a local state if the counting argument allows it to alternate. Flipping an alive hexagon changes the local state by a fixed rule, because the two far sites of each hexagon through $t$ lie outside $t$ and the four neighbours (proved). We call them the far sites of the hexagon. The alive flips thus define a graph $G$ on the 486 local states, and choosing $x$ to be the Perron vector of $G$ gives $\lambda_t\le\lambda_G$, the largest eigenvalue of $G$. Symmetry then makes the problem small. The symmetry group of the tetrahedron and the global spin flip reduce $G$ to fifteen orbits that form an equitable partition~\cite{GodsilRoyle}, so $\lambda_G$ is the Perron root of a $15\times15$ integer matrix. A $7\times7$ block of this matrix carries the Perron root, the largest root of
+\begin{equation}
+\lambda^6-\lambda^5-19\lambda^4+5\lambda^3+80\lambda^2-20\lambda-64=0,
+\label{eq:sextic}
+\end{equation}
+which is $\lambda_G=4.25701$ to the digits shown (certified, Appendix~\ref{app:graph}). Hence
+\begin{equation}
+\Kring\le\frac{\lambda_G}{12}\,g=0.3548\,g,\qquad \frac{c}{\alpha}\le\frac{\pi\lambda_G}{3}\frac{ag}{\hbar}=4.458\,\frac{ag}{\hbar}.
+\label{eq:quantum}
+\end{equation}
+On the remaining orbits a constant vector suffices, because their rows sum to at most four. Since Eq.~\eqref{eq:anderson} bounds an operator rather than an energy, this result holds for every state of the model, including the ground state at any value of the diagonal couplings.
+
+Roughly speaking, then, the frustration of resonance lowers the number of hexagons that resonate around a tetrahedron from five to $4.26$, capping the ring energy of quantum spin ice at $0.355\,g$.
+
+\section{Is the published fine-structure constant consistent?}\label{sec:published}
+
+Pace \emph{et al.}\ use the same model, the same Gaussian units and the same lattice constant as we do~\cite{Pace}. They obtain $e^2=0.040\,ag$ from the energies of electric-flux sectors on clusters of up to 96 sites and 180 shapes, and $c=0.51(6)\,ag/\hbar$ from the photon dispersion. In their work the parentheses give the spread over cluster shapes rather than a statistical error. Their Maxwell Hamiltonian is written as $(E^2+c^2B^2)/8\pi$, which differs from ours only in the normalization of $B$ and leaves $e$, $c$ and $\alpha$ unchanged. These values imply $c/\alpha=\hbar c^2/e^2=6.50\,ag/\hbar$, whereas the bound~\eqref{eq:quantum} allows at most $4.46$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_bound.pdf}
+\caption{The plane of the speed of light $c$ and the fine-structure constant $\alpha$ of quantum spin ice. Points above a line $c=B\alpha$ have $c/\alpha>B$. The gray region is excluded by counting flippable hexagons, Eq.~\eqref{eq:five}, and the hatched band is excluded in addition by the frustration of resonance, Eq.~\eqref{eq:quantum}. The circle is the published pair~\cite{Pace}. Because its $\alpha$ was obtained from $c$ at fixed $e^2$, its uncertainty runs along the fixed-charge curve $c=e^2/\hbar\alpha$ (dotted, $e^2=0.040\,ag$), and the thick segment marks the shape spread of $c$. The square is the Monte Carlo determination of Sec.~\ref{sec:qmc}, with the fixed-charge curve for $e^2=0.138\,ag$. The dashed line is the bound with the Monte Carlo ring energy $0.189\,g$ in place of its rigorous upper bound, and so is not rigorous.}
+\label{fig:bound}
+\end{figure}
+
+The same comparison can be made on a finite cluster, where the lattice side is a theorem. Take a periodic cluster of $N$ sites whose periods are all longer than $\sqrt2\,a$, so that the forty sites of a tetrahedron, its neighbours and the far sites of its hexagons are distinct (54 shorter lattice vectors would identify two of them), and a background flux along a cube axis. Every hexagon then has $\bm S_h\cdot\hat x=\pm a^2/4$, giving phases~\eqref{eq:twist} of a common magnitude $\Phi a^2/4A$. Combining Eqs.~\eqref{eq:lattice} and~\eqref{eq:anderson} then yields
+\begin{equation}
+E_0(\Phi)-E_0\le\Big(1-\cos\frac{\Phi a^2}{4A}\Big)\frac{gN\lambda_G}{12}
+\label{eq:finite}
+\end{equation}
+for every such cluster and every flux (proved, with $\lambda_G$ certified). Now insert the parameters of Ref.~\cite{Pace} into the Maxwell expression that was used to fit them. The infrared step enters here only through that fitted expression, so the comparison is exactly as reliable as the fit itself. At small flux the predicted twist energy, $\hbar c\Phi^2V/8\pi\alpha A^2$ with $V=Na^3/16$, is $6.50/4.46=1.46$ times the right side of Eq.~\eqref{eq:finite}. Imagine, then, a magnet with the published charge and speed of light. A small magnetic twist of such a magnet would cost more energy than any state of the lattice model can supply.
+
+\begin{table}[b]
+\caption{Published speeds of light combined with the published $e^2=0.040\,ag$, compared with the bound $\hbar c^2/e^2\le4.458\,ag/\hbar$, and the lower bound on $\alpha$ implied by each $c$.}
+\label{tab:alpha}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+source of $c$ & $c$ $(ag/\hbar)$ & $\hbar c^2/e^2$ $(ag/\hbar)$ & $\alpha\ge$\\
+\hline
+semiclassical~\cite{KDC} & 0.41 & 4.20 & 0.092\\
+exact diagonalization~\cite{Pace} & 0.51(6) & 6.50 & 0.114\\
+quantum Monte Carlo~\cite{Shannon} & 0.6(1) & 9.0 & 0.135\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Since $\alpha=0.078$ was obtained from $c=0.51$, the meaningful comparison is between pairs of a charge and a speed of light (Table~\ref{tab:alpha} and Fig.~\ref{fig:bound}). If one keeps the published charge $e=0.20(1)\sqrt{ag}$, consistency requires $c\le0.422\,ag/\hbar$. The semiclassical estimate $0.41$ satisfies this condition, whereas the exact-diagonalization value lies 1.5 shape spreads above it and the independent Monte Carlo value 1.8 times its quoted uncertainty above it. If one keeps the published $c=0.51\,ag/\hbar$ instead, consistency requires $e\ge0.242\sqrt{ag}$, or 4.2 shape spreads above the published charge. But the bound alone cannot say which number should move, and Sec.~\ref{sec:qmc} answers that question numerically.
+
+Thus the published pair of Ref.~\cite{Pace} is inconsistent, at the central values, with a rigorous property of the lattice model. A direct simulation of the twisted Hamiltonian would carry complex phases and a sign problem, so Sec.~\ref{sec:qmc} determines $e^2$ and $c$ at zero twist instead.
+
+\section{What are the charge and the speed of light of quantum spin ice?}\label{sec:qmc}
+
+The bound shows that the published values of $e^2$ and $c$ cannot both describe the model at their central values, and a computation on larger clusters can show which one is off. All results in this section are numerical.
+
+\textit{Method.} We use continuous-time Green's-function Monte Carlo, a projector method that is free of the sign problem for this model~\cite{TrivediCeperley,CalandraSorella}. Each walker is an ice configuration. It flips each of its $n_f$ flippable hexagons at rate $g/\hbar$ and accumulates the weight $\exp\int(n_f+E_T)\,\dd t$ (with $g=\hbar=1$), so that the population samples $e^{-\tau(H-E_T)}$ applied to the uniform state. After every time step $\Delta\tau=0.01$ each walker is replaced by a number of copies equal to its weight rounded stochastically. The trial energy $E_T$ is adjusted to keep about $2000$ to $4000$ walkers. Because walkers move by single hexagon flips, they reach the whole flux sector of the initial state. The ground-state energy is exact as the population average of $-gn_f$. Diagonal observables such as the electric field are measured by forward walking: a value recorded on each walker is inherited by its descendants and averaged over the population after a further time $t_{\rm fw}$ of $8$ to $12$. We discard a projection time of $10$ to $15$ before measuring.
+
+\textit{Validation.} On periodic clusters of 32 and 64 sites the method reproduces the exact ground-state energies ($-13.8576(14)$ against $-13.8573$ on 64 sites) and the electric structure factor at every wavevector within its statistical errors. It also reproduces the exact gaps between flux sectors on the 64-site cluster, $0.8040(12)$ and $1.3785(15)$ against $0.8070$ and $1.3764$. The production clusters are cubic tori of $3^3$, $4^3$ and $5^3$ cells (432, 1024 and 2000 sites), whose periods satisfy the condition of Sec.~\ref{sec:published}. They are four to twenty times larger than the clusters of Ref.~\cite{Pace}.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig_qmc.pdf}
+\caption{Monte Carlo evidence (numerical). (a) Ground-state energy of electric-flux sectors relative to the zero-flux sector, against $2\pi|\bm F|^2V$, so that Maxwell theory predicts a line of slope $e^2$ (Appendix~\ref{app:ir}). Solid line, $e^2=0.138\,ag$; dashed line, the published $0.040\,ag$. Crosses are exact gaps on the 64-site cluster, which is too small for the Maxwell regime. (b) The lattice-corrected estimator $ka/4\pi S(\bm k)$ for every momentum shell on the 432- and 1024-site clusters, with two forward-walking times on 1024 sites. The band is the extrapolation $\alpha_S=0.262(8)$, and the dashed line is the published $\alpha$. (c) Imaginary-time decay of the transverse electric correlator at $ka=\pi/2$ on 1024 sites, with its exponential fit.}
+\label{fig:qmc}
+\end{figure*}
+
+Two independent routes then give the fine-structure constant.
+
+\begin{description}
+\item[Flux sectors] Following Ref.~\cite{Pace}, we compute the ground-state energy in electric-flux sectors $\bm\phi$ and fit $E(\bm\phi)-E(0)=2\pi e^2|\bm\phi|^2/La$ for a cubic torus of side $La$ (Appendix~\ref{app:ir}). Energies are exact estimators in this method, so this route needs no forward walking, and the population bias cancels in the differences (changing the population from 1000 to 4000 walkers changes $e^2$ by less than its error). The fits are linear in $|\bm\phi|^2$ and give $e^2=0.137(1)$, $0.141(3)$ and $0.146(9)\,ag$ on 432, 1024 and 2000 sites [Fig.~\ref{fig:qmc}(a)]. We take $e^2=0.14(1)\,ag$, with an error that covers the size dependence.
+\item[Electric fluctuations] In Maxwell theory the transverse electric structure factor at small wavevector is $S(\bm k)=ka/4\pi\alpha$, so its slope measures $\alpha$ with no fit of $e$ or $c$. Here $S(\bm k)=\langle|\bm P_T(\bm k)|^2\rangle/N$, with $\bm P(\bm k)=\sum_lS^z_l\bm\sigma_le^{-i\bm k\cdot\bm r_l}$ and $N$ the number of sites. We verified the coefficient exactly for the Gaussian photon on the diamond lattice, and we use that model on the same cluster to remove the lattice form factor. Fits $a_0+a_2k^2$ over all momentum shells up to $ka=2.3$, $2.8$, $3.2$ or $4.5$ give $a_0$ between $0.259$ and $0.266$, with $a_2$ consistent with zero [Fig.~\ref{fig:qmc}(b)], and we take $\alpha_S=0.262(8)$. The decay of the same correlator in imaginary time [Fig.~\ref{fig:qmc}(c)], extrapolated in $k$ in the same way, gives $c=0.48(3)\,ag/\hbar$.
+\end{description}
+
+\begin{table}[b]
+\caption{Monte Carlo results for the ring-exchange model of quantum spin ice (numerical), compared with Ref.~\cite{Pace}. $\Kring$ is the population average of $-E_0/N_h$ on 1024 sites, with an error that covers the sizes 432 to 2000. The fine-structure constant is an interval that covers both routes of Sec.~\ref{sec:qmc}, and $\rho_m=\hbar c/4\pi\alpha$ and $c/\alpha$ follow from the central values of $c$ and $\alpha$.}
+\label{tab:qmc}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+quantity & this work & Ref.~\cite{Pace}\\
+\hline
+ring energy $\Kring/g$ & 0.189(1) & --\\
+squared charge $e^2$ $(ag)$ & 0.14(1) & 0.040\\
+speed of light $c$ $(ag/\hbar)$ & 0.48(3) & 0.51(6)\\
+fine-structure constant $\alpha$ & 0.27(3) & 0.078\\
+$c/\alpha$ $(ag/\hbar)$ & 1.8(2) & 6.5\\
+magnetic stiffness $\rho_m$ $(ga)$ & 0.14(2) & 0.52\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The two routes share no estimator. The first gives $\alpha=e^2/\hbar c=0.29(3)$ with the measured speed of light, and the second gives $\alpha_S=0.262(8)$, so they agree within their errors. We quote $\alpha=0.27(3)$ as an interval that covers both, not as a combined statistical fit (Table~\ref{tab:qmc} and Fig.~\ref{fig:bound}). The published speed of light thus agrees with ours, whereas the published $e^2$ is smaller by a factor of about $3.5$ (the charge itself by a factor of about $1.9$). Clusters from 64 to 2000 sites give $e^2$ far above $0.040\,ag$, so the difference is not a finite-size effect.
+
+\textit{Origin of the discrepancy.} An exact ceiling on the dimensionless electric-flux density $Q\bm\phi$ of Ref.~\cite{Pace} traces this factor to the published figures. In the conventions of Ref.~\cite{Pace} [Eqs.~(4) and (S1)--(S7)], the lattice electric field on each diamond link $l$ is $E_l=\pm S^z_l=\pm\frac12$, oriented along the bond vector $\bm d_l$ from an up- to a down-tetrahedron ($|\bm d_l|=\sqrt3\,a/4$). Moving one unit electric charge around a periodic direction $\bm w_i$ flips a winding loop of spins ($\Delta E_l=\pm1$) and shifts $\sum_l E_l\bm d_l$ by $\bm w_i$, which gives $\Delta\phi_i=1$. Every ice configuration on any periodic cluster of volume $V$ and wrapping matrix $W=(\bm w_1,\bm w_2,\bm w_3)$ therefore obeys
+\begin{align}
+Q\bm\phi&=\frac{a^2}{V}\big(\phi_1\bm w_1+\phi_2\bm w_2+\phi_3\bm w_3\big) \nonumber\\
+&=\frac{a^2}{V}\sum_l E_l\bm d_l=\frac{a^2}{V}\sum_{t\in{\rm up}}\bm p_t,
+\label{eq:qphi}
+\end{align}
+where $\bm p_t=\sum_{j=0}^3 E_{t,j}\bm d_j$ is the dipole moment of up-tetrahedron $t$. In all six 2-in, 2-out states of an up-tetrahedron, $\bm p_t\in\{\pm\frac a2\hat x,\pm\frac a2\hat y,\pm\frac a2\hat z\}$, so $|\bm p_t|_1=|\bm p_t|=a/2$. Because a periodic volume $V$ contains $N_{\rm up}=4V/a^3$ up-tetrahedra, the triangle inequality gives
+\begin{equation}
+|Q\bm\phi|_1\le 2,\qquad |Q\bm\phi|^2\le 4
+\label{eq:fluxceiling}
+\end{equation}
+for every ice configuration on every periodic pyrochlore cluster of any shape and size (proved, Appendix~\ref{app:code}). Only the six fully polarized states reach $|Q\bm\phi|^2=4$.
+
+In Ref.~\cite{Pace}, however, the inset of Fig.~2(a) plots data past $|Q\bm\phi|^2=10$, more than $2.5$ times the ceiling $4$. Fig.~3(c) of its Supplemental Material labels individual flux sectors with $|Q\bm\phi|^2=7.11$, $8.4$, and $8.6$, all above $4$ and all below $16$. The vertical energy-density axis of Fig.~2(a) inset stays on the physical scale: $a^3u/g$ reaches $\approx2.0$--$2.5$ at $|Q\bm\phi|^2=10$, consistent with the full-polarization ceiling $a^3(-E_0/V)/g=16\Kring/g\approx3.0$--$3.4$ sitting at $|Q\bm\phi|^2=16$. The flux variable $Q\bm\phi$ evaluated in the numerical analysis of Ref.~\cite{Pace} was therefore twice as large as the quantity defined in its Eqs.~(4) and (S1)--(S7). This happens if the electric flux is counted in Pauli-spin units $\sigma^z_l=2S^z_l=\pm1$ instead of $S^z_l=\pm\frac12$, so that one winding loop shifts $\bm\phi$ by two rather than one. Doubling $\bm\phi$ multiplies $|Q\bm\phi|^2$ by four (raising its ceiling from $4$ to $16$), leaves $u=\Delta E/V$ and the photon speed $c$ unchanged, and divides the fitted $e^2$ and $\alpha$ by four. Multiplying Ref.~\cite{Pace}'s $e^2=0.040\,ag$ by four gives $e^2=0.160\,ag$ on their $56$--$96$-site clusters. That matches our $64$-site exact diagonalization ($0.13$--$0.16\,ag$) and our $432$--$2000$-site Monte Carlo ($0.14(1)\,ag$, the remaining $\sim10\%$ coming from finite-size effects), and reconciles the two values of $\alpha$.
+
+The Rokhsar--Kivelson limit ($\mu\to1$, $\zeta=0$) gives a second check. Because the Rokhsar--Kivelson potential $\mu\sum_h P_h$ is diagonal in the $S^z$ basis, the bound~\eqref{eq:headline} holds at every $\mu$. At $\mu=1$, the ground state is the exact equal-weight superposition of all ice states, whose ring energy is $\Kring_{\rm RK}=f_{\rm ice}\,g\approx0.172\,g$, where $f_{\rm ice}$ is the classical spin-ice flippable-hexagon fraction. This gives $c/\alpha\le4\pi f_{\rm ice}\,ag/\hbar\approx2.16\,ag/\hbar$. Ref.~\cite{Pace}'s fits along the $\mu$ axis, $e=0.20\sqrt{ag(1-\mu)}$ and $c=0.51(ag/\hbar)\sqrt{1-\mu}$, instead give $c/\alpha=6.50\,ag/\hbar$ all the way to $\mu\to1$, three times the RK ceiling. Restoring the factor of four in $e^2$ gives $c/\alpha=1.63\,ag/\hbar$, below $2.16\,ag/\hbar$.
+
+These numbers also bear on two other questions. First, the bound is satisfied with room to spare. The Monte Carlo ring energy, $0.189\,g$, lies well below the rigorous ceiling $0.355\,g$, and the magnetic stiffness is about three quarters of its variational bound $\Kring a$. Second, Pace \emph{et al.}\ noted that their $\alpha$ at the transition $\zeta\approx1$ reached $\approx0.2$, close to the renormalized coupling at the confinement transition of Wilson's compact U(1) theory on the hypercubic lattice~\cite{Pace,JNZ}. With the factor of four in $e^2$ restored, our $\alpha=0.27(3)$ at $\mu=\zeta=0$ already exceeds that hypercubic value in a phase that Monte Carlo shows to be deconfined~\cite{BanerjeeIsakov,Shannon}, and the match between $\alpha(\zeta\approx1)$ and $\alpha_c\approx0.2$ disappears. We read this as evidence that the coupling at which monopoles proliferate depends on the lattice realization and on the monopole action, rather than as a contradiction. A large-scale QMC study along the $\zeta$ axis would settle the pyrochlore threshold.
+
+\section{What does the bound mean beyond spin ice?}\label{sec:beyond}
+
+The bound~\eqref{eq:headline} applies to any platform that builds a U(1) gauge theory from bounded plaquette terms. Two such settings are of current interest.
+
+Proposals to realize quantum spin ice with Rydberg atoms engineer the ring exchange $g$ directly~\cite{Glaetzle,Shah}. In such a quantum simulator $\Kring\le2g$ whenever the ring operator has norm one, and $\Kring\le0.355\,g$ for spin ice. A long-wavelength photon wavepacket then needs a time of at least about $L\hbar/(4.46\,\alpha g)$ to cross $L$ lattice spacings. This statement concerns the emergent photon only, not every lattice excitation or the Lieb--Robinson velocity. Observing weakly coupled photon dynamics therefore costs coherence time in proportion to $1/\alpha$. Because the constant is optimal (Sec.~\ref{sec:sharp}), no design within the class~\eqref{eq:Hlgt} could avoid this cost, as long as (H1)--(H3) hold.
+
+The bound also has a reading in the study of emergent gauge fields in quantum gravity. Harlow and Heidenreich, Reece and Rudelius argued that a gauge field which emerges at some scale should be strongly coupled near that scale~\cite{Harlow,HRR}. If we write $\Lambda_\gamma=\hbar c/a$ for the energy of the emergent photon at the lattice scale, Eq.~\eqref{eq:headline} becomes
+\begin{equation}
+\alpha\ge\frac{\Lambda_\gamma}{4\pi\Kring}.
+\label{eq:emergence}
+\end{equation}
+A weakly coupled emergent photon thus needs a microscopic energy far above its own lattice-scale energy, and without such a hierarchy $\alpha\ge1/4\pi$. This inequality holds under the hypotheses of Sec.~\ref{sec:bound} (argued). Identifying $\Kring$ with the cutoff of the gravitational arguments is an interpretation, offered here only as one.
+
+\section{Limits of the results}\label{sec:limits}
+
+We state each limit once, together with what would follow if it failed.
+
+\begin{description}
+\item[The infrared hypotheses] The inequality $\hbar c/4\pi\alpha\le\rho_m$ needs a deconfined phase with a local, cubic-symmetric long-distance theory, (H1)--(H3). In a confined phase $\rho_m$ would vanish and $\alpha$ would be undefined. Our comparison with Ref.~\cite{Pace} assumes no more than that work did, because the charge and the speed of light reported there were obtained from the same Maxwell forms.
+\item[Sharpness in spin ice] The constant $4\pi$ is sharp, but our bound on the ring energy of spin ice is not. Exact diagonalization gives $\Kring=0.20$--$0.22\,g$ on 64 sites, and a computer-assisted calculation of the largest eigenvalue of the forty-spin tetrahedron cluster gives $\Kring\le0.2975\,g$. Neither value is used here. Monte Carlo gives $0.189\,g$ (Sec.~\ref{sec:qmc}). If such a value were made rigorous, the factor of Sec.~\ref{sec:published} would grow from $1.46$ to $2.7$. A tighter bound of the kind of Sec.~\ref{sec:ring} would need the far sites of the hexagons, and we found no way to compress that information into a table that can be checked by hand.
+\item[The meaning of the published errors] The spreads quoted in Ref.~\cite{Pace} come from cluster shapes. Propagated naively, they give $\hbar c^2/e^2=6.5\pm1.7\,ag/\hbar$, about 1.2 spreads above the bound, and the numbers of spreads in Sec.~\ref{sec:published} measure tension rather than probability.
+\item[Small clusters] The finite-size inequality~\eqref{eq:finite} and the counting of Sec.~\ref{sec:ring} need the forty sites around a tetrahedron to be distinct, which holds when every period of the cluster is longer than $\sqrt2\,a$. Clusters with shorter periods, which include some used in the literature, need a separate argument.
+\item[Saturation at weak coupling] Equality in compact U(1) theory was shown to first order in the anharmonicity, Eq.~\eqref{eq:compact}. At higher orders the bound is presumably strict, as it is at the Heisenberg point in one dimension.
+\item[The Monte Carlo results] They concern the model with $\mu=\zeta=0$. The structure-factor route uses clusters of 432 and 1024 sites. On 2000 and 3456 sites its forward-walking estimates lost control with 2000 walkers, as weight fluctuations grow with the number of sites, and we excluded them. The flux-sector route uses only energies, is free of this problem, and covers 432 to 2000 sites. A 3456-site sector gap would need several hours per sector at the required precision, and we did not compute it. Importance sampling would extend both routes to larger clusters.
+\item[Lattice geometry] An isotropic constant $T=a\,\mathbb 1$ needs cubic symmetry. Without it, Eq.~\eqref{eq:rhom} holds with the direction-dependent factor $\hat n\cdot T\hat n$.
+\end{description}
+
+\section{Conclusions}\label{sec:conclusions}
+
+A magnetic flux threaded through a lattice gauge theory cannot cost more energy than the ring exchange that lets the field fluctuate, and in Maxwell theory that cost is $\hbar c/4\pi\alpha$ per unit volume. Emergent light with a weak charge must therefore move slowly compared with the microscopic scale. The Gaussian lattice photon shows that the constant $4\pi$ cannot be improved, just as free fermions saturate the Drude-weight bound in one dimension.
+
+For quantum spin ice the ring energy can be bounded by two arguments short enough to check by hand. Counting shows that at most five of the twelve hexagons around a tetrahedron can resonate, a number that the frustration between neighbouring resonances lowers to $4.26$. With that bound, the published charge and speed of light of this model, which give $\alpha=0.078$, predict a magnetic stiffness $1.46$ times larger than the lattice model allows. Monte Carlo on clusters of up to 2000 sites shows which of the two is off. The speed of light agrees with the published value, but $e^2$ is three and a half times larger, and the fine-structure constant of quantum spin ice is $\alpha=0.27(3)$. An exact lattice ceiling $|Q\bm\phi|^2\le4$, exceeded by the horizontal axes of Fig.~2(a) inset and Supplemental Fig.~3(c) in Ref.~\cite{Pace}, traces this discrepancy to a factor-of-two shift in the electric-flux variable of that analysis, which divided the fitted $e^2$ and $\alpha$ by four.
+
+Two questions remain open. One is a rigorous ring energy of spin ice close to the Monte Carlo value $0.189\,g$, which would need the far sites of the hexagons in a form that a referee can check. The other is a derivation of the infrared step from the lattice, which would turn the bound into a theorem without hypotheses. The lesson we draw is that an emergent coupling and an emergent speed of light are not independent parameters of a lattice model, because the microscopic energy that makes the gauge field fluctuate caps their ratio.
+
+\appendix
+
+\section{The geometric constant}\label{app:geometry}
+
+The constant of Eq.~\eqref{eq:rhom} needs the Aharonov--Bohm loops of a unit charge. In spin ice the charges sit at the centres of the tetrahedra, which form a diamond lattice with sites at the FCC positions and at the FCC positions shifted by $\bm d_0=\frac a4(1,1,1)$. The four bond vectors are $\bm d_0$ and $\frac a4(1,-1,-1)$, $\frac a4(-1,1,-1)$, $\frac a4(-1,-1,1)$, and each bond crosses one pyrochlore site. A hexagonal ring of the diamond lattice alternates between forward and backward steps along three distinct bond vectors. Summing $\frac12\bm r_k\times\bm r_{k+1}$ around such a ring in exact rational arithmetic gives $|\bm S_h|^2=3a^4/16$ with $\bm S_h$ along a $\langle111\rangle$ direction. Each link lies on six hexagons and each hexagon has six links, so the number of hexagons equals the number of links, sixteen per cubic cell, and the four orientations occur equally. Then
+\begin{equation}
+T=\frac{16}{a^3}\cdot\frac{3a^4}{16}\cdot\frac14\sum_{\hat m}\hat m\hat m^T=a\,\mathbb 1 .
+\end{equation}
+For the Gaussian photon of Sec.~\ref{sec:sharp} we also need $\sum_p(\bm S_p\cdot\hat n)(\nabla\times A)_p=0$ for periodic $A$. We checked it with integer matrices on a periodic cubic lattice of $3^3$ cells and on a periodic diamond lattice of $2^3$ cubic cells (128 hexagons), for several directions $\hat n$.
+
+\section{Five resonating hexagons}\label{app:five}
+
+Label the sites of $t$ by their sublattice $0,\dots,3$, let $d_s$ be the down-tetrahedron of site $s$, and write $(d_s,u)$ for its site of sublattice $u$. By the symmetry of the tetrahedron and a global spin flip we may take the spins of $t$ to be $\sigma_0=\sigma_1=+1$ and $\sigma_2=\sigma_3=-1$, where $\sigma=+1$ points out of $t$. A hexagon through the edge $(i,j)$ of $t$ lies in a kagome plane that contains a third sublattice $m$, and it passes through $(d_i,m)$, $i$, $j$ and $(d_j,m)$, which we checked in exact coordinates. We call it $H_{ijm}$. It can alternate only if $\sigma_i\ne\sigma_j$, so $i\in\{0,1\}$ and $j\in\{2,3\}$, which leaves eight candidates, and only if the spin of $(d_i,m)$ is $-\sigma_i$ and that of $(d_j,m)$ is $-\sigma_j$. The ice rule on $d_s$ gives exactly one minority site among its three other sites, with spin $+\sigma_s$, and a minority at $(d_s,u)$ excludes every candidate that passes through $d_s$ with $m=u$. Writing $H_{ijm}$ as $ijm$, the excluded candidates are as follows.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+neighbour & minority $u$ and excluded candidates\\
+\midrule
+$d_0$ & $1$: $\{021,031\}$, \ $2$: $\{032\}$, \ $3$: $\{023\}$\\
+$d_1$ & $0$: $\{120,130\}$, \ $2$: $\{132\}$, \ $3$: $\{123\}$\\
+$d_2$ & $3$: $\{023,123\}$, \ $0$: $\{120\}$, \ $1$: $\{021\}$\\
+$d_3$ & $2$: $\{032,132\}$, \ $0$: $\{130\}$, \ $1$: $\{031\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Suppose only two candidates, $x$ and $y$, were excluded. Since $d_0$ excludes only candidates with $i=0$ and $d_1$ only candidates with $i=1$, each must exclude a single candidate, so $x\in\{032,023\}$ and $y\in\{132,123\}$. The set excluded by $d_2$ must lie inside $\{x,y\}$, which forces $x=023$ and $y=123$. But none of the three sets that $d_3$ can exclude lies inside $\{023,123\}$. At least three candidates are therefore excluded, and at most five are flippable.
+
+
+\begin{table*}[t]
+\caption{The fifteen orbits of local states under the symmetry of the tetrahedron and the global spin flip. Each representative has spins $(-,-,+,+)$ on $t$ and the listed minority sites $(u_0,u_1,u_2,u_3)$ of its neighbours. $K$ is the number of alive hexagons, and row $a$ gives the number of alive flips from a state of orbit $a$ into each orbit. Orbits $\{0,1,2,5,6,8,9\}$ form the block $Q$, orbits $\{3,4,7,10,11,12,13\}$ form a block whose rows sum to at most four, and orbit 14 is isolated.}
+\label{tab:orbits}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{rcrrccccccccccccccc}
+orbit & $(u_0,u_1,u_2,u_3)$ & $K$ & size & 0&1&2&3&4&5&6&7&8&9&10&11&12&13&14\\
+\hline
+0 & (1,2,1,1) & 5 & 48 & 0&1&1&0&0&1&1&0&1&0&0&0&0&0&0\\
+1 & (1,2,0,1) & 4 & 48 & 1&0&1&0&0&1&0&0&0&1&0&0&0&0&0\\
+2 & (1,2,1,0) & 4 & 48 & 1&1&1&0&0&0&1&0&0&0&0&0&0&0&0\\
+3 & (2,2,0,1) & 4 & 48 & 0&0&0&1&1&0&0&0&0&0&0&2&0&0&0\\
+4 & (1,0,0,0) & 4 & 24 & 0&0&0&2&0&0&0&0&0&0&0&2&0&0&0\\
+5 & (1,0,0,1) & 4 & 24 & 2&2&0&0&0&0&0&0&0&0&0&0&0&0&0\\
+6 & (1,2,1,2) & 4 & 24 & 2&0&2&0&0&0&0&0&0&0&0&0&0&0&0\\
+7 & (2,2,0,0) & 4 & 24 & 0&0&0&0&0&0&0&0&0&0&2&0&2&0&0\\
+8 & (2,3,0,1) & 4 & 12 & 4&0&0&0&0&0&0&0&0&0&0&0&0&0&0\\
+9 & (2,3,1,0) & 4 & 12 & 0&4&0&0&0&0&0&0&0&0&0&0&0&0&0\\
+10 & (1,2,0,0) & 3 & 48 & 0&0&0&0&0&0&0&1&0&0&0&0&1&1&0\\
+11 & (1,2,0,2) & 3 & 48 & 0&0&0&2&1&0&0&0&0&0&0&0&0&0&0\\
+12 & (1,0,0,2) & 2 & 48 & 0&0&0&0&0&0&0&1&0&0&1&0&0&0&0\\
+13 & (1,2,3,0) & 2 & 24 & 0&0&0&0&0&0&0&0&0&0&2&0&0&0&0\\
+14 & (1,0,3,2) & 0 & 6 & 0&0&0&0&0&0&0&0&0&0&0&0&0&0&0\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{The local graph and its certificate}\label{app:graph}
+
+The local state of Sec.~\ref{sec:ring} is the pair of the spins of $t$ and the minority sites $(u_0,u_1,u_2,u_3)$ of its neighbours. Flipping an alive hexagon $H_{ijm}$ reverses $\sigma_i$ and $\sigma_j$, and the minority site of $d_s$ ($s=i,j$) moves to the third site of $d_s$, the one different from $s$, $m$ and the old minority. We checked this rule against the explicit spins of $t$ and its neighbours. Under the symmetry group of the tetrahedron and the global spin flip, the 486 local states fall into fifteen orbits, and the number of alive flips from a state into each orbit depends only on the orbit of the state (an equitable partition). The orbits, with a representative, their size and their rows of the quotient matrix, are listed in Table~\ref{tab:orbits}. One orbit has no alive hexagon. Seven orbits form a block whose quotient matrix, in a suitable order of the orbits, is
+\begin{equation}
+Q=\begin{pmatrix}
+0&1&1&1&1&1&0\\
+1&0&1&1&0&0&1\\
+1&1&1&0&1&0&0\\
+2&2&0&0&0&0&0\\
+2&0&2&0&0&0&0\\
+4&0&0&0&0&0&0\\
+0&4&0&0&0&0&0
+\end{pmatrix},
+\end{equation}
+with characteristic polynomial $\lambda$ times the sextic~\eqref{eq:sextic}. The first orbit is the one with five alive hexagons. The remaining seven orbits form a block in which every row sums to at most four, so its Perron root is at most four.
+
+A positive eigenvector of $Q$ is a certificate that a referee can check by hand. Set $y_1=1$ and
+\begin{equation}
+y_2=\frac{(\lambda+2)(\lambda^2-2)}{D},\quad y_3=\frac{(\lambda-2)(\lambda+2)(\lambda+3)}{D},
+\end{equation}
+with $D=\lambda^4-\lambda^3-9\lambda^2+6\lambda+12$, and $y_4=2(y_1+y_2)/\lambda$, $y_5=2(y_1+y_3)/\lambda$, $y_6=4y_1/\lambda$, $y_7=4y_2/\lambda$. Rows two to seven of $Qy=\lambda y$ then hold identically, and the first row reduces to the sextic~\eqref{eq:sextic}. At its root $\lambda_G$ every component is positive ($y_2=0.802$, $y_3=0.815$), so $\lambda_G$ is the Perron root of $Q$ by the Perron--Frobenius theorem. The sextic is negative at $4.25700$ and positive at $4.25701$, which brackets $\lambda_G$. Pulling the vector back to the 486 local states and then to the ice configurations gives the positive vector $x$ of Sec.~\ref{sec:ring}, and $(X_tx)_\sigma\le\lambda_Gx_\sigma$ follows because every flippable hexagon is alive.
+
+\section{The infrared step}\label{app:ir}
+
+Under (H1)--(H3) the long-distance Hamiltonian is $(D\cdot\epsilon^{-1}D+B\cdot\mu^{-1}B)/8\pi$, where the electric displacement $D$ has integer flux by the lattice Gauss law. Solving $RTR^T=T$ for the 48 signed permutation matrices $R$ of the cubic point group gives $T\propto\mathbb 1$ for symmetric $T$, so $\epsilon$ and $\mu$ are scalars. The wave equation gives $c=c_0/\sqrt{\epsilon\mu}$, and the Coulomb law $\nabla\cdot(\epsilon E)=4\pi\rho$ gives the physical charge $e^2=e_0^2/\epsilon$. An electric-flux sector with displacement $D=4\pi e_0Q\phi/a^2$ has energy density $2\pi e^2|Q\phi|^2/a^4$, which is the fitting function of Ref.~\cite{Pace}, so their $e$ is the physical charge. A background field with Aharonov--Bohm phase $\Phi$ through area $A$ has $B=\hbar c_0\Phi/e_0A$ and energy $B^2V/8\pi\mu$, which equals $\hbar c\Phi^2V/8\pi\alpha A^2$ with the physical $c$ and $\alpha$, so $\rho_m=\hbar c/4\pi\alpha$ independently of $\epsilon$, $\mu$, $c_0$ and $e_0$. The dynamical magnetic flux through a closed cross-section is an integer multiple of $2\pi$ in these units, and the energy $(\Phi-2\pi n)^2$ is lowest at $n=0$ for $|\Phi|<\pi$. A $B^4$ term contributes $(\Phi a^2/A)^4V/a^8$ to the energy, which is smaller than the leading term by $(\Phi a^2/A)^2$.
+
+The conventions used throughout, in one place, are the following.
+\begin{description}
+\item[Lattice electric field] $E_l=S^z_l=\pm\frac12$ on the pyrochlore site of diamond link $l$, measured along the bond direction $\bm\sigma_la/4$ from the up- to the down-tetrahedron. Differences of $E_l$ are integers, and the ice rule is the Gauss law without charges.
+\item[Flux sectors] An integer vector $\bm\phi$ counts the elementary flux units through the faces of the periodic cell. Flipping the spins of one loop that winds once around the cell changes one component by one, which is the elementary unit of Ref.~\cite{Pace}. The coarse-grained flux density is $\bm F=(8V)^{-1}\sum_ls_l\bm\sigma_l$ with $s_l=2S^z_l$, and on a cubic torus of side $La$ it equals $\bm\phi/L^2a^2$.
+\item[Displacement and charge] $D=4\pi e_0\bm F$, and the physical charge is $e^2=e_0^2/\epsilon$. A sector costs $E(\bm\phi)-E(0)=2\pi e^2|\bm F|^2V$, which is $2\pi e^2|\bm\phi|^2/La$ on a cubic torus and Eq.~(4) of Ref.~\cite{Pace} in general.
+\item[Magnetic twist] $\Phi$ is the dimensionless Aharonov--Bohm phase of a unit charge around the cross-section of area $A$, and $\varphi_p=\Phi\,\bm S_p\cdot\hat n/A$ is the phase on plaquette $p$. The stiffness $\rho_m$ is defined by $E_0(\Phi)-E_0=\rho_m\Phi^2V/2A^2$, and $\rho_m=\hbar c/4\pi\alpha$ at $\theta=0$.
+\item[Energies] $g$ is the bare ring exchange of Eq.~\eqref{eq:qsi}, and $\Kring=g\langle W_h+W_h^\dagger\rangle$ is the ground-state ring energy per hexagon.
+\end{description}
+
+\section{Computations}\label{app:code}
+
+Every algebraic step was checked with SymPy in exact arithmetic. The scripts, in the folder \texttt{code/}, map onto the labels as follows.
+\begin{description}
+\item[\texttt{verify\_analytic.py}] The one-dimensional bound, the exact XXZ checks of Sec.~\ref{sec:chain}, the three-dimensional bound and the geometric constants of Appendix~\ref{app:geometry} (proved).
+\item[\texttt{verify\_gaussian.py}] The orthogonality of the background flux on the cubic and diamond lattices, the Gaussian photon and the first-order compact computation of Sec.~\ref{sec:sharp} (proved).
+\item[\texttt{verify\_five.py}] The exact geometry of the hexagons through a tetrahedron and the 81 cases of Appendix~\ref{app:five} (proved).
+\item[\texttt{verify\_local\_graph.py}] The local graph, its quotient and the rational certificate of Appendix~\ref{app:graph} (certified).
+\item[\texttt{verify\_ir.py}] The steps of Appendix~\ref{app:ir} (argued, algebra proved).
+\item[\texttt{verify\_finite\_twist.py}] The finite-size inequality~\eqref{eq:finite} and its comparison with the Maxwell prediction (proved).
+\item[\texttt{verify\_flux\_ceiling.py}] The exact electric-flux ceiling $|Q\bm\phi|_1\le2$, $|Q\bm\phi|^2\le4$, Eq.~\eqref{eq:fluxceiling}, and the comparison with the published flux-sector figures of Ref.~\cite{Pace} (proved).
+\item[\texttt{qmc/}] The Monte Carlo of Sec.~\ref{sec:qmc} (numerical). \texttt{gfmc.c} is the projector code, \texttt{export.py} builds the clusters and flux sectors, \texttt{ed\_ref.py} gives the exact references, \texttt{gauss\_calib.py} and \texttt{analyze.py} calibrate and analyze the structure factor, and \texttt{fluxfit.py} fits the sector energies.
+\end{description}
+
+\begin{thebibliography}{99}
+
+\bibitem{HFB} M. Hermele, M. P. A. Fisher, and L. Balents, Pyrochlore photons: The U(1) spin liquid in a $S=1/2$ three-dimensional frustrated magnet, Phys. Rev. B \textbf{69}, 064404 (2004).
+\bibitem{MoessnerSondhi} R. Moessner and S. L. Sondhi, Three-dimensional resonating-valence-bond liquids and their excitations, Phys. Rev. B \textbf{68}, 184512 (2003).
+\bibitem{GingrasMcClarty} M. J. P. Gingras and P. A. McClarty, Quantum spin ice: a search for gapless quantum spin liquids in pyrochlore magnets, Rep. Prog. Phys. \textbf{77}, 056501 (2014).
+\bibitem{BanerjeeIsakov} A. Banerjee, S. V. Isakov, K. Damle, and Y. B. Kim, Unusual liquid state of hard-core bosons on the pyrochlore lattice, Phys. Rev. Lett. \textbf{100}, 047208 (2008).
+\bibitem{Shannon} N. Shannon, O. Sikora, F. Pollmann, K. Penc, and P. Fulde, Quantum ice: A quantum Monte Carlo study, Phys. Rev. Lett. \textbf{108}, 067204 (2012).
+\bibitem{Pace} S. D. Pace, S. C. Morampudi, R. Moessner, and C. R. Laumann, Emergent fine structure constant of quantum spin ice is large, Phys. Rev. Lett. \textbf{127}, 117205 (2021).
+\bibitem{KDC} M. P. Kwasigroch, B. Dou\c{c}ot, and C. Castelnovo, Semiclassical approach to quantum spin ice, Phys. Rev. B \textbf{95}, 134439 (2017).
+\bibitem{Kohn} W. Kohn, Theory of the insulating state, Phys. Rev. \textbf{133}, A171 (1964).
+\bibitem{ShastrySutherland} B. S. Shastry and B. Sutherland, Twisted boundary conditions and effective mass in Heisenberg--Ising and Hubbard rings, Phys. Rev. Lett. \textbf{65}, 243 (1990).
+\bibitem{SWZ} D. J. Scalapino, S. R. White, and S. Zhang, Insulator, metal, or superconductor: The criteria, Phys. Rev. B \textbf{47}, 7995 (1993).
+\bibitem{Hamma} A. Hamma, F. Markopoulou, I. Pr\'emont-Schwarz, and S. Severini, Lieb--Robinson bounds and the speed of light from topological order, Phys. Rev. Lett. \textbf{102}, 017204 (2009).
+\bibitem{LutherPeschel} A. Luther and I. Peschel, Calculation of critical exponents in two dimensions from quantum field theory in one dimension, Phys. Rev. B \textbf{12}, 3908 (1975).
+\bibitem{Haldane} F. D. M. Haldane, General relation of correlation exponents and spectral properties of one-dimensional Fermi systems: Application to the anisotropic $S=1/2$ Heisenberg chain, Phys. Rev. Lett. \textbf{45}, 1358 (1980).
+\bibitem{Hulthen} L. Hulth\'en, \"Uber das Austauschproblem eines Kristalles, Ark. Mat. Astron. Fys. \textbf{26A}, No.~11 (1938).
+\bibitem{KogutSusskind} J. Kogut and L. Susskind, Hamiltonian formulation of Wilson's lattice gauge theories, Phys. Rev. D \textbf{11}, 395 (1975).
+\bibitem{ChandrasekharanWiese} S. Chandrasekharan and U.-J. Wiese, Quantum link models: A discrete approach to gauge theories, Nucl. Phys. B \textbf{492}, 455 (1997).
+\bibitem{Guth} A. H. Guth, Existence proof of a nonconfining phase in four-dimensional U(1) lattice gauge theory, Phys. Rev. D \textbf{21}, 2291 (1980).
+\bibitem{FrohlichSpencer} J. Fr\"ohlich and T. Spencer, Massless phases and symmetry restoration in abelian gauge theories and spin systems, Commun. Math. Phys. \textbf{83}, 411 (1982).
+\bibitem{RK} D. S. Rokhsar and S. A. Kivelson, Superconductivity and the quantum hard-core dimer gas, Phys. Rev. Lett. \textbf{61}, 2376 (1988).
+\bibitem{Anderson} P. W. Anderson, Limits on the energy of the antiferromagnetic ground state, Phys. Rev. \textbf{83}, 1260 (1951).
+\bibitem{Collatz} L. Collatz, Einschlie\ss ungssatz f\"ur die charakteristischen Zahlen von Matrizen, Math. Z. \textbf{48}, 221 (1942).
+\bibitem{Wielandt} H. Wielandt, Unzerlegbare, nicht negative Matrizen, Math. Z. \textbf{52}, 642 (1950).
+\bibitem{GodsilRoyle} C. Godsil and G. Royle, \textit{Algebraic Graph Theory} (Springer, New York, 2001), Sec.~9.3.
+\bibitem{Glaetzle} A. W. Glaetzle, M. Dalmonte, R. Nath, I. Rousochatzakis, R. Moessner, and P. Zoller, Quantum spin-ice and dimer models with Rydberg atoms, Phys. Rev. X \textbf{4}, 041037 (2014).
+\bibitem{Shah} J. Shah, G. Nambiar, A. V. Gorshkov, and V. Galitski, Quantum spin ice in three-dimensional Rydberg atom arrays, Phys. Rev. X \textbf{15}, 011025 (2025).
+\bibitem{FBJ} M. E. Fisher, M. N. Barber, and D. Jasnow, Helicity modulus, superfluidity, and scaling in isotropic systems, Phys. Rev. A \textbf{8}, 1111 (1973).
+\bibitem{VdF} M. Vettorazzo and P. de Forcrand, Electromagnetic fluxes, monopoles, and the order of the 4d compact U(1) phase transition, Nucl. Phys. B \textbf{686}, 85 (2004).
+\bibitem{BSS} O. Benton, O. Sikora, and N. Shannon, Seeing the light: Experimental signatures of emergent electromagnetism in a quantum spin ice, Phys. Rev. B \textbf{86}, 075154 (2012).
+\bibitem{Naik} G. K. Naik, J. N. Hall\'en, and C. R. Laumann, Theta electromagnetism in quantum spin ice: Microscopic analysis of improper symmetries, Phys. Rev. B \textbf{111}, 235136 (2025).
+\bibitem{JNZ} J. Jers\'ak, T. Neuhaus, and P. M. Zerwas, U(1) lattice gauge theory near the phase transition, Phys. Lett. B \textbf{133}, 103 (1983).
+\bibitem{Huang} C.-J. Huang, Y. Deng, Y. Wan, and Z. Y. Meng, Dynamics of topological excitations in a model quantum spin ice, Phys. Rev. Lett. \textbf{120}, 167202 (2018).
+\bibitem{TrivediCeperley} N. Trivedi and D. M. Ceperley, Ground-state correlations of quantum antiferromagnets: A Green-function Monte Carlo study, Phys. Rev. B \textbf{41}, 4552 (1990).
+\bibitem{CalandraSorella} M. Calandra Buonaura and S. Sorella, Numerical study of the two-dimensional Heisenberg model using a Green function Monte Carlo technique with a fixed number of walkers, Phys. Rev. B \textbf{57}, 11446 (1998).
+\bibitem{Harlow} D. Harlow, Wormholes, emergent gauge fields, and the weak gravity conjecture, J. High Energy Phys. \textbf{01} (2016) 122.
+\bibitem{HRR} B. Heidenreich, M. Reece, and T. Rudelius, The weak gravity conjecture and emergence from an ultraviolet cutoff, Eur. Phys. J. C \textbf{78}, 337 (2018).
+
+\end{thebibliography}
+
+\end{document}
